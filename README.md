@@ -6,7 +6,7 @@ A single static page (`index.html`) — no build step. Deploy on Vercel, Netlify
 
 ## Files
 - `index.html` — the website
-- `photo.jpg` — profile photo
+- `portrait.webp` — cut-out profile photo
 - `resume.pdf` — resume opened by the "Download resume" button
 - `aws-certificate.pdf` — AWS workshop certificate
 
