@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nagaraj Devanagavi · Portfolio</title>
+<meta name="description" content="Nagaraj Devanagavi — AI Automation Engineer. n8n, Python, Machine Learning, GenAI and Android development.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: confident, clean, recruiter-friendly — a fresher's portfolio that reads like a finished product.
+IDEA: an automation workflow canvas — each section is a node, joined by a connector line like an n8n flow.
+PICTURE: the portrait inside a solid vermilion field, with workflow nodes plugged into it.
+COLOUR and TYPE: white, near-black, vermilion #ff4a1c; Sofia Sans Condensed 800 + Instrument Sans.
+LAYOUT: full-width hero band, then stacked sections with a left connector rail, cards in responsive grids.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#141414,#f4efec);--soft:light-dark(#5a5a5a,#b9b0ab);
+--line:light-dark(#e6e3e1,#2c2421);--card:light-dark(#fafafa,#1b1412);--acc:#ff4a1c;--acc-ink:#ffffff;
+--chip:light-dark(#f2f0ee,#241b18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.5vw,48px)}
+h3{font-size:22px;font-weight:700}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font:800 24px "Sofia Sans Condensed",sans-serif;text-decoration:none;margin-right:auto}
+.logo span{color:var(--acc)}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{text-decoration:none;font-size:15px;padding:8px 10px;border-radius:8px;color:var(--soft)}
+.links a:hover,.links a:focus-visible{color:var(--ink);background:var(--chip)}
+@media(max-width:820px){.links{display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:6px 12px;border-radius:99px;background:var(--chip)}
+.tag i{width:8px;height:8px;border-radius:50%;background:#22a35a;box-shadow:0 0 0 4px color-mix(in srgb,#22a35a 25%,transparent)}
+.hero h1{font-size:clamp(48px,8vw,96px);margin:18px 0 10px;letter-spacing:-.5px}
+.role{font:700 clamp(22px,2.6vw,30px) "Sofia Sans Condensed",sans-serif;color:var(--acc);margin:0 0 14px}
+.lead{font-size:17px;color:var(--soft);max-width:56ch;margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;border:2px solid var(--ink);transition:transform .15s}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.icon:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.social{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.icon{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);text-decoration:none}
+.icon svg{width:20px;height:20px;fill:currentColor}
+.icon:hover{border-color:var(--acc);color:var(--acc)}
+.meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:var(--soft)}
+
+.portrait{position:relative;aspect-ratio:4/4.6;max-width:460px;justify-self:end;width:100%}
+.portrait .field{position:absolute;inset:8% 0 0 8%;background:var(--acc);border-radius:28px}
+.portrait img{position:absolute;inset:0 8% 8% 0;width:92%;height:92%;object-fit:cover;object-position:50% 20%;border-radius:24px;border:6px solid var(--bg);box-shadow:0 24px 50px -20px rgba(0,0,0,.35)}
+.node{position:absolute;display:flex;align-items:center;gap:10px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:600;box-shadow:0 10px 30px -12px rgba(0,0,0,.3);white-space:nowrap}
+.node b{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--chip);font-size:12px}
+.n1{left:-6%;top:14%}.n2{right:-4%;top:46%}.n3{left:2%;bottom:2%}
+@media(prefers-reduced-motion:no-preference){.node{animation:float 5s ease-in-out infinite}.n2{animation-delay:-1.6s}.n3{animation-delay:-3.2s}}
+@keyframes float{50%{transform:translateY(-8px)}}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.portrait{justify-self:center;max-width:360px;order:-1}.n1{left:-2%}.n2{right:-2%}}
+
+/* stats strip */
+.strip{background:var(--ink);color:var(--bg)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:28px max(5vw,16px)}
+.stats div{border-left:3px solid var(--acc);padding-left:14px}
+.stats strong{display:block;font:800 clamp(28px,3.6vw,40px) "Sofia Sans Condensed",sans-serif}
+.stats span{font-size:14px;opacity:.75}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* sections with connector rail */
+section.band{position:relative}
+.head{display:flex;align-items:center;gap:14px;margin-bottom:30px}
+.dot{flex:none;width:18px;height:18px;border-radius:50%;border:4px solid var(--acc);background:var(--bg)}
+.sub{color:var(--soft);margin:-18px 0 30px 32px;max-width:65ch}
+.alt{background:var(--card);border-block:1px solid var(--line)}
+
+.about{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px}
+.about p{margin:0 0 14px;font-size:17px}
+.facts{display:grid;gap:12px;align-content:start}
+.fact{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.fact small{display:block;color:var(--soft);font-size:13px}
+.fact b{font-size:16px}
+@media(max-width:800px){.about{grid-template-columns:1fr}}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--acc);transform:translateY(-3px)}
+.card p{margin:0;color:var(--soft);font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;font-weight:500;padding:5px 11px;border-radius:99px;background:var(--chip);white-space:nowrap}
+.kind{font-size:13px;font-weight:600;color:var(--acc)}
+.card .more{margin-top:auto;font-weight:600;font-size:14.5px;text-decoration:none;display:inline-flex;gap:6px;padding-top:6px}
+.card .more:hover{color:var(--acc)}
+.ghost{border-style:dashed;justify-content:center;align-items:flex-start;color:var(--soft)}
+
+.skillgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.skill h3{font-size:20px;margin-bottom:12px}
+
+.tl{list-style:none;margin:0;padding:0 0 0 28px;border-left:2px solid var(--line);display:grid;gap:22px;margin-left:8px}
+.tl li{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px}
+.tl li::before{content:"";position:absolute;left:-39px;top:28px;width:16px;height:16px;border-radius:50%;background:var(--acc);border:4px solid var(--bg);box-shadow:0 0 0 2px var(--acc)}
+.tl .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.when{font-size:14px;font-weight:600;white-space:nowrap;padding:4px 10px;border-radius:99px;background:var(--chip)}
+.org{color:var(--acc);font-weight:600;margin:4px 0 10px}
+.tl ul{margin:0 0 12px;padding-left:18px;color:var(--soft)}
+.tl ul li{all:unset;display:list-item;margin-bottom:4px}
+
+.edu .card{gap:6px}
+.edu .score{font:800 26px "Sofia Sans Condensed",sans-serif;color:var(--acc)}
+
+.contact{background:var(--acc);color:#fff}
+.contact h2{font-size:clamp(36px,6vw,64px);max-width:16ch}
+.contact .dot{border-color:#fff;background:var(--acc)}
+.contact p{max-width:60ch;font-size:17px;opacity:.95}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:26px}
+.cbox{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:16px 18px;text-decoration:none;display:block}
+.cbox:hover{background:rgba(255,255,255,.2)}
+.cbox small{display:block;opacity:.85;font-size:13px}
+.cbox b{overflow-wrap:anywhere}
+.copy{margin-top:22px;min-height:48px;padding:0 20px;border-radius:12px;border:2px solid #fff;background:#fff;color:#c8300c;font:600 16px "Instrument Sans",sans-serif;cursor:pointer}
+footer{padding:26px max(5vw,16px);text-align:center;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top">Nagaraj<span>.</span></a>
+    <div class="links">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+      <a href="#internships">Internships</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a>
+    </div>
+    <a class="btn pri" href="resume.pdf" target="_blank" rel="noopener" style="min-height:42px;padding:0 16px">Resume</a>
+  </div>
+</nav>
+
+<header class="band" id="top">
+  <div class="wrap hero">
+    <div>
+      <span class="tag"><i></i>Open to full-time roles · Fresher, 2026 graduate</span>
+      <h1>Nagaraj Devanagavi</h1>
+      <p class="role">AI Automation Engineer</p>
+      <p class="lead">I build AI-powered automation workflows with n8n and the WhatsApp API, and ship applications with Python, machine learning, GenAI and Android (Kotlin).</p>
+      <div class="btns">
+        <a class="btn pri" href="#projects">View my projects</a>
+        <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Download resume</a>
+      </div>
+      <div class="social">
+        <a class="icon" href="https://www.linkedin.com/in/nagaraj-devanagavi-5868a025b" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a>
+        <a class="icon" href="https://github.com/Nagarajdevanagvi" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+        <a class="icon" href="https://wa.me/917975634243" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.9 5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.6 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.6-.4z"/></svg></a>
+        <a class="icon" href="mailto:ndevanagavi@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.4V17h16V7.4l-8 5.3zM5.6 7 12 11.2 18.4 7z"/></svg></a>
+      </div>
+      <div class="meta"><span>Hubballi, Karnataka, India</span><span>IST (UTC+5:30)</span><span>ndevanagavi@gmail.com</span></div>
+    </div>
+    <div class="portrait" aria-hidden="false">
+      <div class="field"></div>
+      <img src="photo.jpg" alt="Portrait of Nagaraj Devanagavi">
+      <div class="node n1"><b>n8n</b>Workflow automation</div>
+      <div class="node n2"><b>AI</b>GenAI &amp; ML</div>
+      <div class="node n3"><b>Kt</b>Android · Kotlin</div>
+    </div>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="wrap stats">
+    <div><strong>3</strong><span>Internships completed / ongoing</span></div>
+    <div><strong>5+</strong><span>Projects built</span></div>
+    <div><strong>B.E.</strong><span>Information Science, 2026</span></div>
+    <div><strong>4</strong><span>Certifications &amp; recognitions</span></div>
+  </div>
+</div>
+
+<section class="band" id="about">
+  <div class="wrap">
+    <div class="head"><span class="dot"></span><h2>About me</h2></div>
+    <div class="about">
+      <div>
+        <p>I'm a Software Engineer with a B.E. in Information Science &amp; Engineering, skilled in Python, Machine Learning, Android app development (Kotlin &amp; Android Studio), Generative AI and full-stack development.</p>
+        <p>I design and build AI-powered applications, Android mobile apps, IoT systems and data-driven solutions across the complete software development lifecycle. Through my Android + GenAI internship I worked hands-on with Kotlin, Jetpack Compose, Firebase, Google Codelabs and Salesforce Trailhead / Agentblazer on real-world apps.</p>
+        <p>Right now I'm interning at <strong>Natton Technologies Private Limited</strong>, building AI-powered automation workflows with n8n and WhatsApp API integrations that streamline business processes.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><small>Currently</small><b>Software Engineering Intern, Natton Technologies</b></div>
+        <div class="fact"><small>Education</small><b>B.E. Information Science &amp; Engg. — Basaveshwar Engineering College, Bagalkot</b></div>
+        <div class="fact"><small>Location</small><b>Hubballi, Karnataka · open to relocation &amp; remote</b></div>
+        <div class="fact"><small>Looking for</small><b>Full-time roles in AI automation, software &amp; ML engineering</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="skills">
+  <div class="wrap">
+    <div class="head"><span class="dot"></span><h2>Skills &amp; tools</h2></div>
+    <div class="skillgrid" id="skillGrid"></div>
+  </div>
+</section>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <div class="head"><span class="dot"></span><h2>Projects</h2></div>
+    <p class="sub">Things I've built — from AI apps and ML models to Android and IoT.</p>
+    <div class="grid" id="projGrid"></div>
+  </div>
+</section>
+
+<section class="band alt" id="internships">
+  <div class="wrap">
+    <div class="head"><span class="dot"></span><h2>Internships</h2></div>
+    <ol class="tl" id="tl"></ol>
+  </div>
+</section>
+
+<section class="band" id="education">
+  <div class="wrap">
+    <div class="head"><span class="dot"></span><h2>Education</h2></div>
+    <div class="grid edu" id="eduGrid"></div>
+  </div>
+</section>
+
+<section class="band alt" id="certifications">
+  <div class="wrap">
+    <div class="head"><span class="dot"></span><h2>Certifications &amp; recognition</h2></div>
+    <div class="grid" id="certGrid"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div class="head"><span class="dot"></span><h2>Let's work together</h2></div>
+    <p>I'm actively looking for full-time opportunities. If you're hiring for AI automation, software or ML roles, I'd love to hear from you.</p>
+    <div class="cgrid">
+      <a class="cbox" href="mailto:ndevanagavi@gmail.com"><small>Email</small><b>ndevanagavi@gmail.com</b></a>
+      <a class="cbox" href="https://wa.me/917975634243" target="_blank" rel="noopener"><small>Phone / WhatsApp</small><b>+91 79756 34243</b></a>
+      <a class="cbox" href="https://www.linkedin.com/in/nagaraj-devanagavi-5868a025b" target="_blank" rel="noopener"><small>LinkedIn</small><b>nagaraj-devanagavi</b></a>
+      <a class="cbox" href="https://github.com/Nagarajdevanagvi" target="_blank" rel="noopener"><small>GitHub</small><b>Nagarajdevanagvi</b></a>
+    </div>
+    <button class="copy" id="copyBtn" type="button">Copy email address</button>
+  </div>
+</section>
+
+<footer>© 2026 Nagaraj Devanagavi · AI Automation Engineer · Hubballi, India</footer>
+
+<script>
+{
+  // ---- Edit these lists to update the site ----
+  const skills = [
+    {t:"Automation & integrations", s:["n8n","Webhooks","HTTP / REST APIs","WhatsApp Business API","JSON data mapping","Salesforce CRM"]},
+    {t:"AI / ML & data", s:["Machine Learning","NLP","Generative AI","LLM APIs (Groq)","Prompt design","Scikit-learn","Data analysis"]},
+    {t:"Languages & frameworks", s:["Python","JavaScript","React.js","FastAPI","Streamlit","Kotlin"]},
+    {t:"Mobile, cloud & IoT", s:["Android Studio","Jetpack Compose","Firebase Auth","Cloud Firestore","AWS","ESP32 / IoT"]},
+    {t:"Tools & soft skills", s:["Git","Database management","CAD software","Debugging","Team collaboration","Time management"]}
+  ];
+
+  // To add a new project: copy one { ... } block and change the text. Add a "link" for a GitHub/live URL.
+  const projects = [
+    {k:"GenAI · Full stack", t:"AI Trip Planner", d:"An AI travel-planning app that uses LLMs through the Groq API to generate personalised itineraries and destination recommendations, with a React.js frontend talking to a FastAPI backend over REST APIs.", tags:["Groq LLM API","FastAPI","React.js","REST APIs"]},
+    {k:"NLP · Machine learning", t:"Fake News Detection System", d:"An NLP classifier built with TF-IDF features and Naive Bayes that flags fake news with high accuracy, deployed as an interactive Streamlit web app where users verify an article instantly.", tags:["Python","Scikit-learn","TF-IDF","Streamlit"]},
+    {k:"IoT · Android", t:"IoT Pick & Place Robotic Arm", d:"A 3D-printed robotic arm driven by an ESP32 over Bluetooth, controlled in real time from a custom Android app, with multi-servo coordination for precise pick-and-place moves.", tags:["ESP32","Bluetooth","Android","3D printing"]},
+    {k:"Android · GenAI", t:"SkillExchange", d:"An Android app for exchanging skills, with Firebase authentication, real-time data in Cloud Firestore and GenAI-powered context-aware responses. Built during my Mindmatrix internship.", tags:["Kotlin","Android Studio","Firebase","GenAI"]},
+    {k:"ML · Health data", t:"FitPulse Anomaly Detection", d:"An ML pipeline that flags abnormal patterns in fitness and health data, covering preprocessing, EDA, feature engineering and model evaluation. Built in the Infosys Springboard internship.", tags:["Python","Machine Learning","EDA","Anomaly detection"]}
+  ];
+
+  const interns = [
+    {r:"Software Engineering Intern — n8n, AI Automation & WhatsApp API", o:"Natton Technologies Private Limited", w:"2026 – Present", p:["Build and maintain AI-driven n8n workflows that connect third-party APIs and business logic to automate repetitive tasks.","Develop automated WhatsApp API messaging and customer-interaction flows triggered by webhooks.","Add LLM steps to workflows to classify, generate and route data without manual handling.","Troubleshoot failing runs and improve workflow reliability with the team."], tags:["n8n","WhatsApp API","Webhooks","LLMs"]},
+    {r:"Android App Development Intern (GenAI)", o:"Mindmatrix", w:"2025", p:["Built SkillExchange, an Android app with Firebase Auth, Cloud Firestore and GenAI-powered responses.","Designed responsive UI in Kotlin and Android Studio; used GenAI tools for rapid prototyping.","Completed Salesforce Trailhead modules and earned Agentblazer Champion recognition."], tags:["Kotlin","Jetpack Compose","Firebase","Salesforce"]},
+    {r:"Virtual Intern — AI & Data Science (Virtual Internship 6.0)", o:"Infosys Springboard", w:"2025", p:["8-week program building FitPulse Anomaly Detection on fitness and health data.","Handled preprocessing, EDA, feature engineering and model evaluation to produce actionable insights."], tags:["Python","ML","Data analysis"]}
+  ];
+
+  const edu = [
+    {t:"B.E. — Information Science & Engineering", o:"Basaveshwar Engineering College, Bagalkot", y:"2026", s:"CGPA 7.12"},
+    {t:"Diploma — Mechanical Engineering", o:"Government Polytechnic, Bagalkot", y:"2023", s:"CGPA 8.85"},
+    {t:"SSLC (High School)", o:"Shankarappa Sakri High School, Bagalkot", y:"2020", s:"77%"}
+  ];
+
+  const certs = [
+    {k:"Cloud · AWS", t:"Mastering Cloud Fundamentals with AWS", d:"12-day intensive workshop on Amazon Web Services cloud computing by AlgoTutor Academy with the Dept. of ISE, Basaveshwar Engineering College (Nov 2025).", link:"aws-certificate.pdf", lt:"View certificate"},
+    {k:"CRM · AI agents", t:"Salesforce Agentblazer Champion", d:"Earned through Salesforce Trailhead modules on CRM and AI-agent platforms during the Mindmatrix internship."},
+    {k:"AI", t:"Industrial Training in Artificial Intelligence", d:"Training program covering applied artificial intelligence concepts."},
+    {k:"AI / ML", t:"Accelerated AI & ML with Python", d:"Course on machine learning and AI techniques using Python."}
+  ];
+
+  const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const chips = a => '<div class="chips">' + a.map(x => '<span class="chip">' + esc(x) + '</span>').join('') + '</div>';
+
+  document.getElementById('skillGrid').innerHTML = skills.map(g =>
+    '<div class="card skill"><h3>' + esc(g.t) + '</h3>' + chips(g.s) + '</div>').join('');
+
+  document.getElementById('projGrid').innerHTML = projects.map(p =>
+    '<article class="card"><span class="kind">' + esc(p.k) + '</span><h3>' + esc(p.t) + '</h3><p>' + esc(p.d) + '</p>' + chips(p.tags) +
+    '<a class="more" href="' + esc(p.link || 'https://github.com/Nagarajdevanagvi') + '" target="_blank" rel="noopener">' + (p.link ? 'View project →' : 'See my GitHub →') + '</a></article>'
+  ).join('') + '<div class="card ghost"><span class="kind">Coming soon</span><h3>More projects on the way</h3><p>I\'m adding new automation and AI projects regularly — check my GitHub for the latest.</p></div>';
+
+  document.getElementById('tl').innerHTML = interns.map(i =>
+    '<li><div class="top"><h3>' + esc(i.r) + '</h3><span class="when">' + esc(i.w) + '</span></div><div class="org">' + esc(i.o) + '</div><ul>' +
+    i.p.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' + chips(i.tags) + '</li>').join('');
+
+  document.getElementById('eduGrid').innerHTML = edu.map(e =>
+    '<div class="card"><span class="kind">' + esc(e.y) + '</span><h3>' + esc(e.t) + '</h3><p>' + esc(e.o) + '</p><span class="score">' + esc(e.s) + '</span></div>').join('');
+
+  document.getElementById('certGrid').innerHTML = certs.map(c =>
+    '<div class="card"><span class="kind">' + esc(c.k) + '</span><h3>' + esc(c.t) + '</h3><p>' + esc(c.d) + '</p>' +
+    (c.link ? '<a class="more" href="' + esc(c.link) + '" target="_blank" rel="noopener">' + esc(c.lt) + ' →</a>' : '') + '</div>').join('');
+
+  const btn = document.getElementById('copyBtn');
+  btn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('ndevanagavi@gmail.com'); btn.textContent = 'Email copied ✓'; }
+    catch (e) { btn.textContent = 'ndevanagavi@gmail.com'; }
+    setTimeout(() => btn.textContent = 'Copy email address', 2500);
+  });
+}
+</script>
+</body>
+</html>
