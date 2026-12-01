@@ -6,7 +6,8 @@ A single static page (`index.html`) — no build step. Deploy on Vercel, Netlify
 
 ## Files
 - `index.html` — the website
-- `full.webp` — full-body cut-out photo used in the 3D hero
+- `full.webp` — full-body cut-out photo used in the 3-second intro
+- `portrait.webp` — headshot cut-out shown in the hero circle
 - `three.min.js` — Three.js r149 (WebGL library for the 3D intro)
 - `resume.pdf` — resume opened by the "Download resume" button
 - `aws-certificate.pdf` — AWS workshop certificate
